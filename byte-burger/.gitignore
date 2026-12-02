@@ -1,4 +1,26 @@
-# Arquivos temporários; dist é a entrega e deve permanecer versionada.
-*.log
-.DS_Store
+# Ambiente local de desenvolvimento (preservar no computador)
+/AGENTS.md
+/docs/
+/scripts/
+/testes/
+/.codex/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Configurações locais
+.vscode/
+.idea/
+
+# Dependências e caches
+node_modules/
+.cache/
+coverage/
 __pycache__/
+
+# Arquivos temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
