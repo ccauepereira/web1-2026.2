@@ -1,0 +1,4 @@
+# Arquivos temporários; dist é a entrega e deve permanecer versionada.
+*.log
+.DS_Store
+__pycache__/
