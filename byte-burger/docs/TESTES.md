@@ -78,3 +78,6 @@ As capturas foram inspecionadas nas duas rodadas. A primeira revelou oportunidad
 
 ## Limitações verificáveis
 Executado somente no Firefox instalado no Linux. Não foram testados Safari, Chromium, leitores de tela, aparelhos físicos ou acessibilidade assistiva completa. A revisão de teclado e os testes de contraste são parciais; não há alegação de conformidade integral WCAG. Preferência de redução de movimento possui regra CSS, mas não foi alternada no sistema. A validação de telefone foi deliberadamente omitida por ser opcional sem regra acadêmica. O telefone é lido, mas não acrescentado ao cartão para preservar a estrutura solicitada. Não há persistência, por decisão de escopo. O PDF foi lido localmente e não faz parte da entrega pública.
+
+## Versionamento e publicação
+As alterações foram registradas diretamente na branch main, com Conventional Commits, preservando os trabalhos anteriores. O README principal recebeu apenas um link para o projeto. A tentativa autorizada de `git push origin main` falhou com `fatal: could not read Username for 'https://github.com': No such device or address`. O ambiente não fornece autenticação HTTPS ao Git. Os commits permanecem locais, sem force push, reescrita ou tentativa de contornar a limitação. Após configurar autenticação na máquina, o responsável pode executar o mesmo comando para publicar.
