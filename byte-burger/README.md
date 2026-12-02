@@ -2,6 +2,10 @@
 
 Registro de pedidos de balcão com identidade **Digital Diner**, comandas digitais e subtotal em tempo real. Trabalho 06 de Programação Web I — IFCE Campus Maracanaú, professor Daniel Ferreira, semestre 2026.2.
 
+![Byte Burger em execução no Firefox](docs/evidencias/desktop-selecionado.png)
+
+[Captura real no celular de 390 px](docs/evidencias/mobile-390.png) · [Evidências de execução](docs/evidencias/resultado-navegador.json)
+
 ## Executar offline
 Abra **[dist/index.html](dist/index.html)** diretamente no navegador. A entrega contém somente index.html, style.css e script.js na mesma pasta. Não precisa de servidor, instalação ou internet. Os pedidos existem apenas enquanto a página está aberta; recarregar limpa a sessão.
 
@@ -11,9 +15,11 @@ Na pasta byte-burger:
 ```bash
 node scripts/build.mjs
 node --test testes/*.test.mjs
+# Opcional, com Firefox e geckodriver já disponíveis:
+python3 testes/navegador.py
 ```
 
-Node.js 18 ou superior, sem dependências npm. Verificação adicional em Firefox: `python3 testes/navegador.py` (requer Firefox e geckodriver disponíveis; usa somente biblioteca padrão Python e WebDriver). As capturas são da aplicação real, sem mockups. Resultados e limitações em [Testes](docs/TESTES.md).
+Node.js 18 ou superior, sem dependências npm. Verificação adicional em Firefox: `python3 testes/navegador.py` (requer Firefox e geckodriver disponíveis; usa somente biblioteca padrão Python e WebDriver). As capturas são da aplicação real, sem mockups. Resultados e limitações em [Testes](docs/TESTES.md). A verificação final executou 34 testes Node e 49 verificações de navegador, com 13 capturas reais de estados e resoluções.
 
 ## Estrutura
 - src/html: página e quatro fragmentos semânticos.

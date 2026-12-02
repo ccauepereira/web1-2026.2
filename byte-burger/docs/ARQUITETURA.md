@@ -1,6 +1,21 @@
 # Arquitetura
 
 ## Organização
+```text
+byte-burger/
+├── AGENTS.md, README.md, .gitignore
+├── docs/
+│   ├── REQUISITOS.md, DESIGN_SYSTEM.md, ARQUITETURA.md, UI_UX.md, TESTES.md
+│   └── evidencias/ (13 PNGs reais, resultado-navegador.json e resultado-node.tap)
+├── src/
+│   ├── html/ (index.html + componentes/cabecalho, formulario, pedidos, resumo)
+│   ├── css/ (base/, componentes/, layout/)
+│   └── js/ (principal, formulario, validacao, calculos, pedidos, resumo, utilitarios)
+├── scripts/build.mjs
+├── testes/ (calculos, validacao, build, acessibilidade e navegador)
+└── dist/ (index.html, style.css, script.js)
+```
+
 Fontes HTML em src/html/index.html e quatro fragmentos: cabecalho, formulario, pedidos e resumo. Marcadores {{nome}} são resolvidos pelo build. CSS segue ordem explícita: base (tokens, reset, tipografia), componentes e layout. JavaScript procedural, sem import/export no navegador: arquivos são combinados em escopo fechado para evitar globais. Isso funciona por file:// sem servidor ou carregamento assíncrono.
 
 | Módulo | Responsabilidade |

@@ -32,7 +32,7 @@ Controles e saída: #btn-adicionar; botão Limpar; #mensagens; parágrafo #conta
 Preços são atributos data-preco no HTML, sem tabela duplicada no JavaScript. Subtotal = (lanche + tamanho + adicionais) × quantidade. Valores exibidos em reais; sem taxas. Exemplo de aceitação: (24 + 6 + 4 + 2) × 2 = 72.
 
 ## Matriz de rastreabilidade
-| Requisito | Critério de aceitação | Implementação | Evidência planejada |
+| Requisito | Critério de aceitação | Implementação | Evidência executada (detalhes em TESTES.md) |
 |---|---|---|---|
 | RF01 | Indicador acompanha input de pimenta entre 0 e 5 | principal.js, formulario.js | Navegador: range e reset |
 | RF02 | Ler todos os campos, grupos com querySelectorAll, sem recarga | formulario.js, principal.js | Navegador: cartão e leitura |
@@ -47,3 +47,6 @@ Preços são atributos data-preco no HTML, sem tabela duplicada no JavaScript. S
 
 ## Restrições e aceite transversal
 Sem bibliotecas, frameworks, npm, CDNs, eventos inline, alert/prompt/confirm ou innerHTML para mensagens/cartões. Sem backend, persistência ou funcionalidades extras. Operação por teclado, foco visível, labels e feedback acessível. Layout lateral no desktop e vertical no celular, sem rolagem horizontal. Cartão preserva a ordem acadêmica; telefone é lido, mas não acrescenta outro elemento ao cartão exigido. O relatório de execução e status de cada verificação fica em TESTES.md.
+
+## Resultado de implementação
+RF01–RF08 e a única criatividade foram exercitados na entrega real pelo Firefox. Foram aprovadas 49 verificações de navegador e 34 testes Node (cálculo, validação, build e contraste), com limites de acessibilidade e compatibilidade registrados em TESTES.md. Os arquivos acadêmicos finais permanecem em dist, gerados a partir de src.
