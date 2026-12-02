@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C52828">
+  <meta name="description" content="Byte Burger: registro de pedidos no balcão.">
+  <title>Byte Burger — Registro de pedidos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="pular-conteudo" href="#nome">Ir para o novo pedido</a>
+  <header class="cabecalho">
+  <div class="cabecalho-conteudo">
+    <div class="marca" aria-label="Byte Burger">
+      <svg class="marca-simbolo" viewBox="0 0 72 64" aria-hidden="true" focusable="false">
+        <path d="M18 24C20 5 52 5 54 24Z" fill="currentColor"/>
+        <path d="M19 33h34M19 42h34" fill="none" stroke="currentColor" stroke-width="7"/>
+        <path d="M18 50h36c-2 12-34 12-36 0Z" fill="currentColor"/>
+        <path d="m10 26-7 11 7 11m52-22 7 11-7 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="m29 17 2-2m10 1 2 2" stroke="#C52828" stroke-width="3"/>
+      </svg>
+      <div class="marca-nome">BYTE<br>BURGER<span class="marca-ponto" aria-hidden="true">.</span></div>
+    </div>
+    <div class="cabecalho-titulo"><p class="sobretitulo">SISTEMA DE BALCÃO</p><h1>Registro de pedidos</h1></div>
+    <div class="cabecalho-selo" aria-hidden="true">BOM BURGER.<br>BOA CONTA.</div>
+  </div>
+</header>
+  <main class="principal" id="principal">
+    <section class="montagem" aria-labelledby="titulo-novo">
+  <div class="titulo-area"><div><p class="sobretitulo">DA CHAPA À COMANDA</p><h2 id="titulo-novo">Novo pedido<span aria-hidden="true">.</span></h2></div><p class="aviso-obrigatorios">* Campos obrigatórios</p></div>
+  <form id="formulario-pedido" novalidate>
+    <fieldset class="secao-formulario">
+      <legend><span class="numero-secao">01</span> Cliente</legend>
+      <div class="campos-duplos">
+        <div class="campo"><label for="nome">Nome do cliente <span aria-hidden="true">*</span></label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como o cliente se chama?" required></div>
+        <div class="campo"><label for="telefone">Telefone <span class="opcional">opcional</span></label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(85) 99999-9999"></div>
+      </div>
+    </fieldset>
+    <fieldset class="secao-formulario">
+      <legend><span class="numero-secao">02</span> Monte seu burger</legend>
+      <div class="linha-lanche">
+        <div class="campo"><label for="lanche">Lanche <span aria-hidden="true">*</span></label><select id="lanche" name="lanche" required>
+          <option value="">Selecione...</option>
+          <option value="Byte Classic" data-preco="18">Byte Classic — R$ 18,00</option>
+          <option value="Byte Bacon" data-preco="24">Byte Bacon — R$ 24,00</option>
+          <option value="Byte Double" data-preco="29">Byte Double — R$ 29,00</option>
+          <option value="Byte Veggie" data-preco="21">Byte Veggie — R$ 21,00</option>
+        </select></div>
+        <div class="campo"><label for="quantidade">Quantidade <span aria-hidden="true">*</span></label><input id="quantidade" name="quantidade" type="number" min="1" max="10" step="1" value="1" required></div>
+      </div>
+      <fieldset class="grupo-opcoes" id="grupo-tamanho"><legend>Tamanho <span aria-hidden="true">*</span></legend>
+        <div class="tamanhos">
+          <label class="opcao opcao-tamanho" for="tamanho-p"><input id="tamanho-p" type="radio" name="tamanho" value="P" data-preco="0" required><span><strong>P</strong><small>+ R$ 0,00</small></span></label>
+          <label class="opcao opcao-tamanho" for="tamanho-m"><input id="tamanho-m" type="radio" name="tamanho" value="M" data-preco="3" required><span><strong>M</strong><small>+ R$ 3,00</small></span></label>
+          <label class="opcao opcao-tamanho" for="tamanho-g"><input id="tamanho-g" type="radio" name="tamanho" value="G" data-preco="6" required><span><strong>G</strong><small>+ R$ 6,00</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="grupo-opcoes"><legend>Adicionais <span class="opcional">opcional</span></legend>
+        <div class="adicionais">
+          <label class="opcao" for="adicional-bacon"><input id="adicional-bacon" type="checkbox" name="adicional" value="Bacon" data-preco="4"><span>Bacon <small>+ R$ 4,00</small></span></label>
+          <label class="opcao" for="adicional-queijo"><input id="adicional-queijo" type="checkbox" name="adicional" value="Queijo extra" data-preco="3"><span>Queijo extra <small>+ R$ 3,00</small></span></label>
+          <label class="opcao" for="adicional-ovo"><input id="adicional-ovo" type="checkbox" name="adicional" value="Ovo" data-preco="2"><span>Ovo <small>+ R$ 2,00</small></span></label>
+          <label class="opcao" for="adicional-cheddar"><input id="adicional-cheddar" type="checkbox" name="adicional" value="Cheddar" data-preco="4"><span>Cheddar <small>+ R$ 4,00</small></span></label>
+          <label class="opcao" for="adicional-cebola"><input id="adicional-cebola" type="checkbox" name="adicional" value="Cebola caramelizada" data-preco="3"><span>Cebola caramelizada <small>+ R$ 3,00</small></span></label>
+        </div>
+      </fieldset>
+      <div class="campo campo-pimenta"><div class="rotulo-pimenta"><label for="pimenta">Nível de pimenta</label><span class="intensidade"><output id="valor-pimenta" for="pimenta">0</output><span aria-hidden="true"> / 5</span></span></div><input id="pimenta" name="pimenta" type="range" min="0" max="5" step="1" value="0"><div class="extremos-pimenta" aria-hidden="true"><span>Suave</span><span>Intensa</span></div></div>
+    </fieldset>
+    <fieldset class="secao-formulario secao-entrega">
+      <legend><span class="numero-secao">03</span> Entrega</legend>
+      <div class="linha-entrega">
+        <fieldset class="grupo-opcoes" id="grupo-entrega"><legend>Modalidade <span aria-hidden="true">*</span></legend><div class="modalidades">
+          <label class="opcao" for="entrega-retirada"><input id="entrega-retirada" type="radio" name="entrega" value="Retirada no balcão" required><span>Retirada no balcão</span></label>
+          <label class="opcao" for="entrega-delivery"><input id="entrega-delivery" type="radio" name="entrega" value="Delivery" required><span>Delivery</span></label>
+        </div></fieldset>
+        <div class="campo"><label for="horario">Horário <span aria-hidden="true">*</span></label><input id="horario" name="horario" type="time" required></div>
+      </div>
+      <div class="campo"><label for="observacoes">Observações <span class="opcional">opcional</span></label><textarea id="observacoes" name="observacoes" rows="2" placeholder="Algum detalhe para a cozinha?"></textarea></div>
+    </fieldset>
+    <div id="mensagens" class="mensagens" role="alert" aria-atomic="true" hidden></div>
+    <div class="resumo-montagem"><div><span class="sobretitulo">ANTES DE REGISTRAR</span><p>Subtotal do pedido</p></div><output id="subtotal-tempo-real" aria-live="polite" aria-atomic="true">R$ 0,00</output></div>
+<div class="acoes-formulario"><button class="botao botao-primario" id="btn-adicionar" type="submit">Adicionar pedido</button><button class="botao botao-secundario" id="btn-limpar" type="button">Limpar</button></div>
+  </form>
+</section>
+    <section class="pedidos" aria-labelledby="titulo-pedidos">
+  <div class="titulo-area"><div><p class="sobretitulo">PEDIDOS REGISTRADOS</p><h2 id="titulo-pedidos">Comandas<span aria-hidden="true">.</span></h2></div><svg class="icone-comandas" viewBox="0 0 32 40" fill="none" aria-hidden="true" focusable="false"><path d="M5 2h22v35l-4-3-4 3-4-3-4 3-6-3V2Z" stroke="currentColor" stroke-width="2"/><path d="M10 11h12M10 17h12M10 23h8" stroke="currentColor" stroke-width="2"/></svg></div>
+  <p id="contador" class="contador" aria-live="polite" aria-atomic="true">Nenhum pedido registrado</p>
+  <div id="estado-vazio" class="estado-vazio">
+    <svg viewBox="0 0 140 130" class="ilustracao-vazio" fill="none" aria-hidden="true" focusable="false"><path d="m43 17 65 8-11 91-8-6-9 4-8-6-9 4-8-6-9 4-8-6Z" fill="#FFF4DF" stroke="currentColor" stroke-width="2"/><path d="M31 12h65v94l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-9 5V12Z" fill="#FFFCF7" stroke="currentColor" stroke-width="2"/><path d="M48 43c1-17 32-17 34 0H48ZM47 51h36M49 59h32M48 67h34c-2 10-32 10-34 0Z" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M46 86h35" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/><path d="m13 40 8 3m94 20 9-3m-16-45 5-7" stroke="#C52828" stroke-width="3" stroke-linecap="round"/></svg>
+    <h3>Sua próxima comanda<br>começa ao lado.</h3>
+    <p>Monte o pedido e clique em<br><strong>Adicionar pedido.</strong></p>
+  </div>
+  <div id="lista-pedidos" class="lista-pedidos"></div>
+  <div class="resumo-geral"><div class="resumo-geral-rotulo"><span class="sobretitulo">FECHAMENTO DA SESSÃO</span><span aria-hidden="true">R$</span></div><p id="total-geral" aria-live="polite" aria-atomic="true">Total geral: R$ 0,00</p><p class="resumo-geral-nota">Soma das comandas registradas</p></div>
+</section>
+  </main>
+  <footer class="rodape"><span>BYTE BURGER <span aria-hidden="true">/</span> FEITO NO BALCÃO.</span><span>Sessão local · Os pedidos são apagados ao recarregar.</span><span>IFCE · Web I · 2026.2</span></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.resumo-montagem { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-4); border-top: var(--borda-fina) dashed var(--borda); border-bottom: var(--borda-fina) dashed var(--borda); padding: var(--espaco-4); background: var(--creme); }
+.resumo-montagem .sobretitulo { font-size: var(--texto-pequeno); color: var(--secundario); }
+.resumo-montagem p { font-size: var(--texto-rotulo); font-weight: var(--peso-forte); }
+.resumo-montagem output { font-size: var(--texto-preco); line-height: var(--linha-titulo); font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.04em; }
+.acoes-formulario { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.resumo-geral { margin-top: var(--espaco-8); background: var(--carvao); color: var(--creme); padding: var(--espaco-6); border-bottom: 4px solid var(--ketchup); }
+.resumo-geral-rotulo { display: flex; justify-content: space-between; gap: var(--espaco-3); padding-bottom: var(--espaco-3); border-bottom: 1px dashed var(--borda); }
+.resumo-geral-rotulo > span:last-child { font-family: var(--fonte-tecnica); color: var(--mostarda); }
+#total-geral { margin-top: var(--espaco-4); font-size: var(--texto-preco); font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.resumo-geral-nota { margin-top: var(--espaco-2); font-size: var(--texto-pequeno); }

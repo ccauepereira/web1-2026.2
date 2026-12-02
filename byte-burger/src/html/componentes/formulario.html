@@ -1,0 +1,55 @@
+<section class="montagem" aria-labelledby="titulo-novo">
+  <div class="titulo-area"><div><p class="sobretitulo">DA CHAPA À COMANDA</p><h2 id="titulo-novo">Novo pedido<span aria-hidden="true">.</span></h2></div><p class="aviso-obrigatorios">* Campos obrigatórios</p></div>
+  <form id="formulario-pedido" novalidate>
+    <fieldset class="secao-formulario">
+      <legend><span class="numero-secao">01</span> Cliente</legend>
+      <div class="campos-duplos">
+        <div class="campo"><label for="nome">Nome do cliente <span aria-hidden="true">*</span></label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como o cliente se chama?" required></div>
+        <div class="campo"><label for="telefone">Telefone <span class="opcional">opcional</span></label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(85) 99999-9999"></div>
+      </div>
+    </fieldset>
+    <fieldset class="secao-formulario">
+      <legend><span class="numero-secao">02</span> Monte seu burger</legend>
+      <div class="linha-lanche">
+        <div class="campo"><label for="lanche">Lanche <span aria-hidden="true">*</span></label><select id="lanche" name="lanche" required>
+          <option value="">Selecione...</option>
+          <option value="Byte Classic" data-preco="18">Byte Classic — R$ 18,00</option>
+          <option value="Byte Bacon" data-preco="24">Byte Bacon — R$ 24,00</option>
+          <option value="Byte Double" data-preco="29">Byte Double — R$ 29,00</option>
+          <option value="Byte Veggie" data-preco="21">Byte Veggie — R$ 21,00</option>
+        </select></div>
+        <div class="campo"><label for="quantidade">Quantidade <span aria-hidden="true">*</span></label><input id="quantidade" name="quantidade" type="number" min="1" max="10" step="1" value="1" required></div>
+      </div>
+      <fieldset class="grupo-opcoes" id="grupo-tamanho"><legend>Tamanho <span aria-hidden="true">*</span></legend>
+        <div class="tamanhos">
+          <label class="opcao opcao-tamanho" for="tamanho-p"><input id="tamanho-p" type="radio" name="tamanho" value="P" data-preco="0" required><span><strong>P</strong><small>+ R$ 0,00</small></span></label>
+          <label class="opcao opcao-tamanho" for="tamanho-m"><input id="tamanho-m" type="radio" name="tamanho" value="M" data-preco="3" required><span><strong>M</strong><small>+ R$ 3,00</small></span></label>
+          <label class="opcao opcao-tamanho" for="tamanho-g"><input id="tamanho-g" type="radio" name="tamanho" value="G" data-preco="6" required><span><strong>G</strong><small>+ R$ 6,00</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="grupo-opcoes"><legend>Adicionais <span class="opcional">opcional</span></legend>
+        <div class="adicionais">
+          <label class="opcao" for="adicional-bacon"><input id="adicional-bacon" type="checkbox" name="adicional" value="Bacon" data-preco="4"><span>Bacon <small>+ R$ 4,00</small></span></label>
+          <label class="opcao" for="adicional-queijo"><input id="adicional-queijo" type="checkbox" name="adicional" value="Queijo extra" data-preco="3"><span>Queijo extra <small>+ R$ 3,00</small></span></label>
+          <label class="opcao" for="adicional-ovo"><input id="adicional-ovo" type="checkbox" name="adicional" value="Ovo" data-preco="2"><span>Ovo <small>+ R$ 2,00</small></span></label>
+          <label class="opcao" for="adicional-cheddar"><input id="adicional-cheddar" type="checkbox" name="adicional" value="Cheddar" data-preco="4"><span>Cheddar <small>+ R$ 4,00</small></span></label>
+          <label class="opcao" for="adicional-cebola"><input id="adicional-cebola" type="checkbox" name="adicional" value="Cebola caramelizada" data-preco="3"><span>Cebola caramelizada <small>+ R$ 3,00</small></span></label>
+        </div>
+      </fieldset>
+      <div class="campo campo-pimenta"><div class="rotulo-pimenta"><label for="pimenta">Nível de pimenta</label><span class="intensidade"><output id="valor-pimenta" for="pimenta">0</output><span aria-hidden="true"> / 5</span></span></div><input id="pimenta" name="pimenta" type="range" min="0" max="5" step="1" value="0"><div class="extremos-pimenta" aria-hidden="true"><span>Suave</span><span>Intensa</span></div></div>
+    </fieldset>
+    <fieldset class="secao-formulario secao-entrega">
+      <legend><span class="numero-secao">03</span> Entrega</legend>
+      <div class="linha-entrega">
+        <fieldset class="grupo-opcoes" id="grupo-entrega"><legend>Modalidade <span aria-hidden="true">*</span></legend><div class="modalidades">
+          <label class="opcao" for="entrega-retirada"><input id="entrega-retirada" type="radio" name="entrega" value="Retirada no balcão" required><span>Retirada no balcão</span></label>
+          <label class="opcao" for="entrega-delivery"><input id="entrega-delivery" type="radio" name="entrega" value="Delivery" required><span>Delivery</span></label>
+        </div></fieldset>
+        <div class="campo"><label for="horario">Horário <span aria-hidden="true">*</span></label><input id="horario" name="horario" type="time" required></div>
+      </div>
+      <div class="campo"><label for="observacoes">Observações <span class="opcional">opcional</span></label><textarea id="observacoes" name="observacoes" rows="2" placeholder="Algum detalhe para a cozinha?"></textarea></div>
+    </fieldset>
+    <div id="mensagens" class="mensagens" role="alert" aria-atomic="true" hidden></div>
+    {{resumo}}
+  </form>
+</section>

@@ -1,0 +1,16 @@
+.principal { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); max-width: var(--largura-maxima); margin: 0 auto; border-left: var(--borda-fina) solid var(--borda); border-right: var(--borda-fina) solid var(--borda); }
+.montagem { padding: var(--espaco-8); background: var(--papel); border-right: var(--borda-fina) solid var(--borda); }
+.pedidos { padding: var(--espaco-8); min-width: 0; }
+.titulo-area { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-3); margin-bottom: var(--espaco-6); }
+.titulo-area .sobretitulo { color: var(--secundario); margin-bottom: var(--espaco-2); }
+.aviso-obrigatorios { color: var(--secundario); font-size: var(--texto-pequeno); text-align: right; max-width: 100px; }
+.secao-formulario { border-top: var(--borda-fina) solid var(--borda); padding: var(--espaco-4) 0 var(--espaco-6); }
+.secao-formulario > legend { padding-right: var(--espaco-3); font-weight: var(--peso-forte); font-size: var(--texto-secao); letter-spacing: -.025em; }
+.numero-secao { display: inline-block; background: var(--mostarda); color: var(--carvao); font-family: var(--fonte-tecnica); font-size: var(--texto-pequeno); line-height: 26px; min-width: 30px; text-align: center; margin-right: var(--espaco-2); }
+.campos-duplos { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--espaco-4); }
+.linha-lanche { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--espaco-4); }
+.linha-entrega { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--espaco-4); margin-bottom: var(--espaco-4); }
+.linha-entrega .grupo-opcoes { margin-top: 0; }
+.rodape { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-6); max-width: var(--largura-maxima); margin: auto; padding: var(--espaco-6) var(--espaco-8); border-top: var(--borda-forte) solid var(--carvao); color: var(--secundario); font-size: var(--texto-pequeno); }
+.rodape > span:first-child { font-family: var(--fonte-tecnica); font-weight: var(--peso-forte); color: var(--carvao); }
+.rodape > span:first-child > span { color: var(--ketchup); }
