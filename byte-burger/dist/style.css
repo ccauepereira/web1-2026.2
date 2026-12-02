@@ -98,8 +98,14 @@ h2 > span { color: var(--ketchup); }
 .rotulo-pimenta { display: flex; align-items: center; justify-content: space-between; }
 .intensidade { color: var(--ketchup-escuro); background: var(--creme); padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); font-family: var(--fonte-tecnica); font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; }
 .campo-pimenta { margin-top: var(--espaco-4); gap: var(--espaco-1); }
-.campo-pimenta input { width: 100%; min-height: 30px; margin: 0; accent-color: var(--ketchup); cursor: pointer; }
+.campo-pimenta input { width: 100%; min-height: var(--altura-controle); appearance: none; background: transparent; margin: 0; accent-color: var(--ketchup); cursor: pointer; }
 .extremos-pimenta { display: flex; justify-content: space-between; color: var(--secundario); font-size: var(--texto-pequeno); }
+
+/* O controle continua sendo um range nativo, com trilho e pegador da marca. */
+.campo-pimenta input::-moz-range-track { height: 5px; background: var(--borda); border-radius: var(--raio-pequeno); }
+.campo-pimenta input::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid var(--papel); border-radius: 50%; background: var(--ketchup); box-shadow: 0 0 0 1px var(--ketchup); }
+.campo-pimenta input::-webkit-slider-runnable-track { height: 5px; background: var(--borda); border-radius: var(--raio-pequeno); }
+.campo-pimenta input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 2px solid var(--papel); border-radius: 50%; background: var(--ketchup); box-shadow: 0 0 0 1px var(--ketchup); }
 
 /* componentes/seletores.css */
 .grupo-opcoes { margin-top: var(--espaco-4); }
@@ -171,7 +177,7 @@ h2 > span { color: var(--ketchup); }
 .titulo-area { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-3); margin-bottom: var(--espaco-6); }
 .titulo-area .sobretitulo { color: var(--secundario); margin-bottom: var(--espaco-2); }
 .aviso-obrigatorios { color: var(--secundario); font-size: var(--texto-pequeno); text-align: right; max-width: 100px; }
-.secao-formulario { border-top: var(--borda-fina) solid var(--borda); padding: var(--espaco-4) 0 var(--espaco-6); }
+.secao-formulario { border-top: var(--borda-fina) solid var(--borda); padding: var(--espaco-3) 0 var(--espaco-4); }
 .secao-formulario > legend { padding-right: var(--espaco-3); font-weight: var(--peso-forte); font-size: var(--texto-secao); letter-spacing: -.025em; }
 .numero-secao { display: inline-block; background: var(--mostarda); color: var(--carvao); font-family: var(--fonte-tecnica); font-size: var(--texto-pequeno); line-height: 26px; min-width: 30px; text-align: center; margin-right: var(--espaco-2); }
 .campos-duplos { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--espaco-4); }
@@ -207,12 +213,15 @@ h2 > span { color: var(--ketchup); }
   .cabecalho-titulo .sobretitulo { font-size: .75rem; letter-spacing: .03em; }
   .montagem, .pedidos { padding: var(--espaco-6) var(--espaco-4); }
   .campos-duplos, .linha-entrega { grid-template-columns: minmax(0, 1fr); }
-  .linha-lanche { grid-template-columns: minmax(0, 1fr) 90px; gap: var(--espaco-3); }
+  .linha-lanche { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); }
+  .linha-lanche .campo:last-child { max-width: 140px; }
+  .montagem > .titulo-area { display: block; }
+  .aviso-obrigatorios { max-width: none; text-align: left; margin-top: var(--espaco-2); }
   .adicionais { grid-template-columns: minmax(0, 1fr); }
   .tamanhos { gap: var(--espaco-2); }
-  .opcao-tamanho { padding: var(--espaco-2); }
-  .opcao-tamanho > span { flex-direction: column; gap: 0; }
-  .opcao-tamanho small { font-size: .75rem; }
+  .opcao-tamanho { display: grid; grid-template-columns: 16px 1fr; gap: var(--espaco-1) var(--espaco-2); padding: var(--espaco-2); }
+  .opcao-tamanho > span { display: contents; }
+  .opcao-tamanho small { grid-column: 1 / -1; text-align: center; font-size: .75rem; }
   .modalidades { flex-wrap: wrap; }
   .modalidades .opcao { flex: 1 1 140px; }
   .resumo-montagem { padding-inline: var(--espaco-3); }

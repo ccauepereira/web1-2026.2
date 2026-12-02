@@ -23,7 +23,8 @@ function calcularSubtotal(precoLanche, precoTamanho, somaAdicionais, quantidade)
   if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 10) return 0;
 
   const subtotal = (precoLanche + precoTamanho + somaAdicionais) * quantidade;
-  return Number.isFinite(subtotal) ? Math.round(subtotal * 100) / 100 : 0;
+  const subtotalArredondado = Math.round(subtotal * 100) / 100;
+  return Number.isFinite(subtotalArredondado) ? subtotalArredondado : 0;
 }
 
 /* formulario.js */

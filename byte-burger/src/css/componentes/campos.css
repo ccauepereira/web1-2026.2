@@ -8,5 +8,11 @@
 .rotulo-pimenta { display: flex; align-items: center; justify-content: space-between; }
 .intensidade { color: var(--ketchup-escuro); background: var(--creme); padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); font-family: var(--fonte-tecnica); font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; }
 .campo-pimenta { margin-top: var(--espaco-4); gap: var(--espaco-1); }
-.campo-pimenta input { width: 100%; min-height: 30px; margin: 0; accent-color: var(--ketchup); cursor: pointer; }
+.campo-pimenta input { width: 100%; min-height: var(--altura-controle); appearance: none; background: transparent; margin: 0; accent-color: var(--ketchup); cursor: pointer; }
 .extremos-pimenta { display: flex; justify-content: space-between; color: var(--secundario); font-size: var(--texto-pequeno); }
+
+/* O controle continua sendo um range nativo, com trilho e pegador da marca. */
+.campo-pimenta input::-moz-range-track { height: 5px; background: var(--borda); border-radius: var(--raio-pequeno); }
+.campo-pimenta input::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid var(--papel); border-radius: 50%; background: var(--ketchup); box-shadow: 0 0 0 1px var(--ketchup); }
+.campo-pimenta input::-webkit-slider-runnable-track { height: 5px; background: var(--borda); border-radius: var(--raio-pequeno); }
+.campo-pimenta input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 2px solid var(--papel); border-radius: 50%; background: var(--ketchup); box-shadow: 0 0 0 1px var(--ketchup); }

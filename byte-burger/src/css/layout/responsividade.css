@@ -22,12 +22,15 @@
   .cabecalho-titulo .sobretitulo { font-size: .75rem; letter-spacing: .03em; }
   .montagem, .pedidos { padding: var(--espaco-6) var(--espaco-4); }
   .campos-duplos, .linha-entrega { grid-template-columns: minmax(0, 1fr); }
-  .linha-lanche { grid-template-columns: minmax(0, 1fr) 90px; gap: var(--espaco-3); }
+  .linha-lanche { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); }
+  .linha-lanche .campo:last-child { max-width: 140px; }
+  .montagem > .titulo-area { display: block; }
+  .aviso-obrigatorios { max-width: none; text-align: left; margin-top: var(--espaco-2); }
   .adicionais { grid-template-columns: minmax(0, 1fr); }
   .tamanhos { gap: var(--espaco-2); }
-  .opcao-tamanho { padding: var(--espaco-2); }
-  .opcao-tamanho > span { flex-direction: column; gap: 0; }
-  .opcao-tamanho small { font-size: .75rem; }
+  .opcao-tamanho { display: grid; grid-template-columns: 16px 1fr; gap: var(--espaco-1) var(--espaco-2); padding: var(--espaco-2); }
+  .opcao-tamanho > span { display: contents; }
+  .opcao-tamanho small { grid-column: 1 / -1; text-align: center; font-size: .75rem; }
   .modalidades { flex-wrap: wrap; }
   .modalidades .opcao { flex: 1 1 140px; }
   .resumo-montagem { padding-inline: var(--espaco-3); }
