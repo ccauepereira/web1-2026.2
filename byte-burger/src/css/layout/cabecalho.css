@@ -1,31 +1,32 @@
 .cabecalho {
-  background: var(--ketchup);
-  color: var(--creme);
-  border-bottom: 5px solid var(--carvao);
+    background: var(--ketchup);
+    color: var(--creme);
+    border-bottom: 5px solid var(--carvao);
 }
 
+/* Flexbox alinha marca, título e assinatura dentro da largura da página. */
 .cabecalho-conteudo {
-  max-width: var(--largura-maxima);
-  margin: auto;
-  min-height: 112px;
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-8);
-  padding: var(--espaco-4) var(--espaco-8);
+    max-width: var(--largura-maxima);
+    margin: auto;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-8);
+    padding: var(--espaco-4) var(--espaco-8);
 }
 
 .cabecalho-titulo {
-  border-left: 1px solid currentColor;
-  padding-left: var(--espaco-8);
-  flex: 1;
+    border-left: 1px solid currentColor;
+    padding-left: var(--espaco-8);
+    flex: 1;
 }
 
 .cabecalho-titulo h1 {
-  font-size: var(--texto-secao);
-  font-weight: var(--peso-forte);
-  margin-top: var(--espaco-1);
+    font-size: var(--texto-secao);
+    font-weight: var(--peso-forte);
+    margin-top: var(--espaco-1);
 }
 
 .cabecalho-titulo .sobretitulo {
-  color: var(--creme);
+    color: var(--creme);
 }

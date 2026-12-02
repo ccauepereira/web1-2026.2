@@ -1,54 +1,56 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body, h1, h2, h3, p, fieldset {
-  margin: 0;
+    margin: 0;
 }
 
 body {
-  min-width: 280px;
+    min-width: 280px;
 }
 
 fieldset {
-  min-width: 0;
-  padding: 0;
-  border: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
 }
 
 button, input, select, textarea {
-  font: inherit;
+    font: inherit;
 }
 
 button, label, select, input[type="range"] {
-  -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 input, select, textarea {
-  min-width: 0;
+    min-width: 0;
 }
 
 svg {
-  display: block;
+    display: block;
 }
 
+/* O atributo hidden também oculta regiões que usam Grid ou Flexbox. */
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
+/* Exibe o contorno de foco durante a navegação por teclado. */
 :focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 3px;
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
 }
 
+/* Respeita a preferência de quem reduz movimento no sistema. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
+    *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }

@@ -1,1003 +1,1012 @@
 /* base/tokens.css */
-/* Digital Diner: identidade e medidas compartilhadas. */
+/* Variáveis CSS centralizam a identidade Digital Diner e as medidas compartilhadas. */
 :root {
-  --ketchup: #C52828;
-  --ketchup-escuro: #941E1E;
-  --mostarda: #F4C542;
-  --creme: #FFF4DF;
-  --papel: #FFFCF7;
-  --carvao: #211A16;
-  --secundario: #695B50;
-  --borda: #D8C9B5;
-  --borda-controle: #9B8878;
-  --sucesso: #276749;
-  --erro: #B91C1C;
-  --fundo-erro: #FFF0ED;
-  --fundo-selecionado: #FCE7DA;
-  --foco: #211A16;
-  --fonte-corpo: Arial, Helvetica, sans-serif;
-  --fonte-titulo: 'Arial Black', Impact, sans-serif;
-  --fonte-tecnica: ui-monospace, 'Courier New', monospace;
-  --peso-normal: 400;
-  --peso-forte: 700;
-  --texto-pequeno: .8125rem;
-  --texto-rotulo: .875rem;
-  --texto-corpo: 1rem;
-  --texto-secao: 1.125rem;
-  --texto-titulo: clamp(1.75rem, 2.5vw, 2.25rem);
-  --texto-preco: clamp(1.5rem, 2.4vw, 2rem);
-  --linha-corpo: 1.5;
-  --linha-titulo: 1.1;
-  --espaco-1: .25rem;
-  --espaco-2: .5rem;
-  --espaco-3: .75rem;
-  --espaco-4: 1rem;
-  --espaco-6: 1.5rem;
-  --espaco-8: 2rem;
-  --espaco-12: 3rem;
-  --borda-fina: 1px;
-  --borda-forte: 2px;
-  --raio-pequeno: 4px;
-  --raio-medio: 8px;
-  --sombra-papel: 3px 3px 0 var(--borda);
-  --largura-maxima: 1280px;
-  --altura-controle: 44px;
-  --transicao: 140ms ease;
+    --ketchup: #C52828;
+    --ketchup-escuro: #941E1E;
+    --mostarda: #F4C542;
+    --creme: #FFF4DF;
+    --papel: #FFFCF7;
+    --carvao: #211A16;
+    --secundario: #695B50;
+    --borda: #D8C9B5;
+    --borda-controle: #9B8878;
+    --erro: #B91C1C;
+    --fundo-erro: #FFF0ED;
+    --fundo-selecionado: #FCE7DA;
+    --foco: #211A16;
+    --fonte-corpo: Arial, Helvetica, sans-serif;
+    --fonte-titulo: 'Arial Black', Impact, sans-serif;
+    --fonte-tecnica: ui-monospace, 'Courier New', monospace;
+    --peso-normal: 400;
+    --peso-forte: 700;
+    --texto-pequeno: .8125rem;
+    --texto-rotulo: .875rem;
+    --texto-corpo: 1rem;
+    --texto-secao: 1.125rem;
+    --texto-titulo: clamp(1.75rem, 2.5vw, 2.25rem);
+    --texto-preco: clamp(1.5rem, 2.4vw, 2rem);
+    --linha-corpo: 1.5;
+    --linha-titulo: 1.1;
+    --espaco-1: .25rem;
+    --espaco-2: .5rem;
+    --espaco-3: .75rem;
+    --espaco-4: 1rem;
+    --espaco-6: 1.5rem;
+    --espaco-8: 2rem;
+    --espaco-12: 3rem;
+    --borda-fina: 1px;
+    --borda-forte: 2px;
+    --raio-pequeno: 4px;
+    --sombra-papel: 3px 3px 0 var(--borda);
+    --largura-maxima: 1280px;
+    --altura-controle: 44px;
+    --transicao: 140ms ease;
 }
 
 /* base/reset.css */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body, h1, h2, h3, p, fieldset {
-  margin: 0;
+    margin: 0;
 }
 
 body {
-  min-width: 280px;
+    min-width: 280px;
 }
 
 fieldset {
-  min-width: 0;
-  padding: 0;
-  border: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
 }
 
 button, input, select, textarea {
-  font: inherit;
+    font: inherit;
 }
 
 button, label, select, input[type="range"] {
-  -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 input, select, textarea {
-  min-width: 0;
+    min-width: 0;
 }
 
 svg {
-  display: block;
+    display: block;
 }
 
+/* O atributo hidden também oculta regiões que usam Grid ou Flexbox. */
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
+/* Exibe o contorno de foco durante a navegação por teclado. */
 :focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 3px;
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
 }
 
+/* Respeita a preferência de quem reduz movimento no sistema. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
+    *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* base/tipografia.css */
 body {
-  color: var(--carvao);
-  background: var(--creme);
-  font-family: var(--fonte-corpo);
-  font-size: var(--texto-corpo);
-  line-height: var(--linha-corpo);
+    color: var(--carvao);
+    background: var(--creme);
+    font-family: var(--fonte-corpo);
+    font-size: var(--texto-corpo);
+    line-height: var(--linha-corpo);
 }
 
 h1, h2, h3 {
-  line-height: var(--linha-titulo);
-  overflow-wrap: anywhere;
+    line-height: var(--linha-titulo);
+    overflow-wrap: anywhere;
 }
 
 h2 {
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-titulo);
-  letter-spacing: -.055em;
-  font-weight: 900;
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-titulo);
+    letter-spacing: -.055em;
+    font-weight: 900;
 }
 
 h2 > span {
-  color: var(--ketchup);
+    color: var(--ketchup);
 }
 
 .sobretitulo {
-  font-family: var(--fonte-tecnica);
-  font-size: var(--texto-pequeno);
-  font-weight: var(--peso-forte);
-  letter-spacing: .08em;
-  line-height: 1.4;
+    font-family: var(--fonte-tecnica);
+    font-size: var(--texto-pequeno);
+    font-weight: var(--peso-forte);
+    letter-spacing: .08em;
+    line-height: 1.4;
 }
 
 .opcional {
-  color: var(--secundario);
-  font-size: var(--texto-pequeno);
-  font-weight: var(--peso-normal);
-  margin-left: var(--espaco-1);
+    color: var(--secundario);
+    font-size: var(--texto-pequeno);
+    font-weight: var(--peso-normal);
+    margin-left: var(--espaco-1);
 }
 
 /* componentes/marca.css */
 .marca {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-3);
-  color: var(--creme);
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    color: var(--creme);
 }
 
 .marca-simbolo {
-  width: 70px;
-  height: 64px;
-  flex-shrink: 0;
+    width: 70px;
+    height: 64px;
+    flex-shrink: 0;
 }
 
 .marca-nome {
-  font-family: var(--fonte-titulo);
-  font-size: 1.75rem;
-  font-weight: 900;
-  line-height: .85;
-  letter-spacing: -.07em;
+    font-family: var(--fonte-titulo);
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: .85;
+    letter-spacing: -.07em;
 }
 
 .marca-ponto {
-  color: var(--mostarda);
+    color: var(--mostarda);
 }
 
 .cabecalho-selo {
-  border: var(--borda-forte) solid currentColor;
-  padding: var(--espaco-2) var(--espaco-3);
-  font-family: var(--fonte-tecnica);
-  font-weight: var(--peso-forte);
-  font-size: var(--texto-pequeno);
-  line-height: 1.3;
-  transform: rotate(-4deg);
+    border: var(--borda-forte) solid currentColor;
+    padding: var(--espaco-2) var(--espaco-3);
+    font-family: var(--fonte-tecnica);
+    font-weight: var(--peso-forte);
+    font-size: var(--texto-pequeno);
+    line-height: 1.3;
+    transform: rotate(-4deg);
 }
 
 /* componentes/botoes.css */
 .botao {
-  min-height: 48px;
-  border: var(--borda-forte) solid var(--carvao);
-  border-radius: var(--raio-pequeno);
-  padding: var(--espaco-3) var(--espaco-6);
-  font-weight: var(--peso-forte);
-  transition: background var(--transicao), transform var(--transicao);
+    min-height: 48px;
+    border: var(--borda-forte) solid var(--carvao);
+    border-radius: var(--raio-pequeno);
+    padding: var(--espaco-3) var(--espaco-6);
+    font-weight: var(--peso-forte);
+    transition: background var(--transicao), transform var(--transicao);
 }
 
 .botao-primario {
-  background: var(--ketchup);
-  color: var(--papel);
-  border-color: var(--ketchup);
+    background: var(--ketchup);
+    color: var(--papel);
+    border-color: var(--ketchup);
 }
 
 .botao-primario:hover {
-  background: var(--ketchup-escuro);
-  border-color: var(--ketchup-escuro);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+    background: var(--ketchup-escuro);
+    border-color: var(--ketchup-escuro);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .botao-secundario {
-  color: var(--carvao);
-  background: transparent;
+    color: var(--carvao);
+    background: transparent;
 }
 
 .botao-secundario:hover {
-  background: var(--creme);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+    background: var(--creme);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
+/* :active dá retorno ao pressionar sem depender apenas da mudança de cor. */
 .botao:active, .btn-remover:active {
-  transform: translateY(1px);
+    transform: translateY(1px);
 }
 
 .btn-remover {
-  color: var(--ketchup-escuro);
-  background: transparent;
-  border: 0;
-  min-height: var(--altura-controle);
-  padding: var(--espaco-2) 0;
-  font-size: var(--texto-rotulo);
-  font-weight: var(--peso-forte);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  justify-self: start;
+    color: var(--ketchup-escuro);
+    background: transparent;
+    border: 0;
+    min-height: var(--altura-controle);
+    padding: var(--espaco-2) 0;
+    font-size: var(--texto-rotulo);
+    font-weight: var(--peso-forte);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .btn-remover:hover {
-  color: var(--erro);
-  text-decoration-thickness: 2px;
+    color: var(--erro);
+    text-decoration-thickness: 2px;
 }
 
+/* O link de salto aparece ao receber foco, antes dos campos do formulário. */
 .pular-conteudo {
-  position: absolute;
-  top: var(--espaco-2);
-  left: var(--espaco-2);
-  z-index: 2;
-  padding: var(--espaco-3);
-  background: var(--papel);
-  color: var(--carvao);
-  transform: translateY(-180%);
+    position: absolute;
+    top: var(--espaco-2);
+    left: var(--espaco-2);
+    z-index: 2;
+    padding: var(--espaco-3);
+    background: var(--papel);
+    color: var(--carvao);
+    transform: translateY(-180%);
 }
 
 .pular-conteudo:focus {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 /* componentes/campos.css */
+/* Flexbox mantém o rótulo acima do controle correspondente. */
 .campo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
 }
 
 .campo > label, .rotulo-pimenta > label, .grupo-opcoes > legend {
-  font-size: var(--texto-rotulo);
-  font-weight: var(--peso-forte);
+    font-size: var(--texto-rotulo);
+    font-weight: var(--peso-forte);
 }
 
+/* O seletor de atributo separa o range, que tem sua própria apresentação. */
 .campo input:not([type="range"]), .campo select, .campo textarea {
-  width: 100%;
-  min-height: var(--altura-controle);
-  padding: var(--espaco-2) var(--espaco-3);
-  color: var(--carvao);
-  background: var(--papel);
-  border: var(--borda-fina) solid var(--borda-controle);
-  border-radius: var(--raio-pequeno);
-  transition: border-color var(--transicao);
+    width: 100%;
+    min-height: var(--altura-controle);
+    padding: var(--espaco-2) var(--espaco-3);
+    color: var(--carvao);
+    background: var(--papel);
+    border: var(--borda-fina) solid var(--borda-controle);
+    border-radius: var(--raio-pequeno);
+    transition: border-color var(--transicao);
 }
 
 .campo input:hover, .campo select:hover, .campo textarea:hover {
-  border-color: var(--secundario);
+    border-color: var(--secundario);
 }
 
 .campo input::placeholder, .campo textarea::placeholder {
-  color: var(--secundario);
-  opacity: 1;
-  font-size: var(--texto-rotulo);
+    color: var(--secundario);
+    opacity: 1;
+    font-size: var(--texto-rotulo);
 }
 
+/* A seta é um SVG embutido: não exige imagem externa ou conexão. */
 .campo select {
-  appearance: none;
-  padding-right: var(--espaco-8);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23211A16' stroke-width='2'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px;
+    appearance: none;
+    padding-right: var(--espaco-8);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23211A16' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
 }
 
 .campo textarea {
-  resize: vertical;
-  min-height: 70px;
+    resize: vertical;
+    min-height: 70px;
 }
 
 .rotulo-pimenta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .intensidade {
-  color: var(--ketchup-escuro);
-  background: var(--creme);
-  padding: var(--espaco-1) var(--espaco-3);
-  border-radius: var(--raio-pequeno);
-  font-family: var(--fonte-tecnica);
-  font-weight: var(--peso-forte);
-  font-variant-numeric: tabular-nums;
+    color: var(--ketchup-escuro);
+    background: var(--creme);
+    padding: var(--espaco-1) var(--espaco-3);
+    border-radius: var(--raio-pequeno);
+    font-family: var(--fonte-tecnica);
+    font-weight: var(--peso-forte);
+    font-variant-numeric: tabular-nums;
 }
 
 .campo-pimenta {
-  margin-top: var(--espaco-4);
-  gap: var(--espaco-1);
+    margin-top: var(--espaco-4);
+    gap: var(--espaco-1);
 }
 
 .campo-pimenta input {
-  width: 100%;
-  min-height: var(--altura-controle);
-  appearance: none;
-  background: transparent;
-  margin: 0;
-  accent-color: var(--ketchup);
-  cursor: pointer;
+    width: 100%;
+    min-height: var(--altura-controle);
+    appearance: none;
+    background: transparent;
+    margin: 0;
+    accent-color: var(--ketchup);
+    cursor: pointer;
 }
 
 .extremos-pimenta {
-  display: flex;
-  justify-content: space-between;
-  color: var(--secundario);
-  font-size: var(--texto-pequeno);
+    display: flex;
+    justify-content: space-between;
+    color: var(--secundario);
+    font-size: var(--texto-pequeno);
 }
-
 
 /* O controle continua sendo um range nativo, com trilho e pegador da marca. */
 .campo-pimenta input::-moz-range-track {
-  height: 5px;
-  background: var(--borda-controle);
-  border-radius: var(--raio-pequeno);
+    height: 5px;
+    background: var(--borda-controle);
+    border-radius: var(--raio-pequeno);
 }
 
 .campo-pimenta input::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--papel);
-  border-radius: 50%;
-  background: var(--ketchup);
-  box-shadow: 0 0 0 1px var(--ketchup);
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--papel);
+    border-radius: 50%;
+    background: var(--ketchup);
+    box-shadow: 0 0 0 1px var(--ketchup);
 }
 
 .campo-pimenta input::-webkit-slider-runnable-track {
-  height: 5px;
-  background: var(--borda-controle);
-  border-radius: var(--raio-pequeno);
+    height: 5px;
+    background: var(--borda-controle);
+    border-radius: var(--raio-pequeno);
 }
 
 .campo-pimenta input::-webkit-slider-thumb {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  margin-top: -7px;
-  border: 2px solid var(--papel);
-  border-radius: 50%;
-  background: var(--ketchup);
-  box-shadow: 0 0 0 1px var(--ketchup);
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border: 2px solid var(--papel);
+    border-radius: 50%;
+    background: var(--ketchup);
+    box-shadow: 0 0 0 1px var(--ketchup);
 }
 
 /* componentes/seletores.css */
 .grupo-opcoes {
-  margin-top: var(--espaco-4);
+    margin-top: var(--espaco-4);
 }
 
 .grupo-opcoes > legend {
-  margin-bottom: var(--espaco-2);
+    margin-bottom: var(--espaco-2);
 }
 
+/* Grid distribui os três tamanhos em colunas iguais. */
 .tamanhos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espaco-2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espaco-2);
 }
 
 .opcao {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-2);
-  min-height: var(--altura-controle);
-  padding: var(--espaco-2) var(--espaco-3);
-  border: var(--borda-fina) solid var(--borda-controle);
-  border-radius: var(--raio-pequeno);
-  cursor: pointer;
-  transition: background var(--transicao), border-color var(--transicao);
-  background: var(--papel);
-  font-size: var(--texto-rotulo);
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-controle);
+    padding: var(--espaco-2) var(--espaco-3);
+    border: var(--borda-fina) solid var(--borda-controle);
+    border-radius: var(--raio-pequeno);
+    cursor: pointer;
+    transition: background var(--transicao), border-color var(--transicao);
+    background: var(--papel);
+    font-size: var(--texto-rotulo);
 }
 
 .opcao input {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  margin: 0;
-  accent-color: var(--ketchup);
-  cursor: pointer;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--ketchup);
+    cursor: pointer;
 }
 
 .opcao > span {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--espaco-1) var(--espaco-2);
-  width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espaco-1) var(--espaco-2);
+    width: 100%;
 }
 
 .opcao small {
-  color: var(--secundario);
-  font-size: var(--texto-pequeno);
-  white-space: nowrap;
+    color: var(--secundario);
+    font-size: var(--texto-pequeno);
+    white-space: nowrap;
 }
 
 .opcao:hover {
-  border-color: var(--secundario);
+    border-color: var(--secundario);
 }
 
+/* :has e :checked refletem a seleção do input nativo no rótulo inteiro. */
 .opcao:has(input:checked) {
-  background: var(--fundo-selecionado);
-  border-color: var(--ketchup);
-  box-shadow: inset 0 0 0 1px var(--ketchup);
+    background: var(--fundo-selecionado);
+    border-color: var(--ketchup);
+    box-shadow: inset 0 0 0 1px var(--ketchup);
 }
 
 .opcao:has(input:checked) strong {
-  color: var(--ketchup-escuro);
+    color: var(--ketchup-escuro);
 }
 
+/* O rótulo recebe contorno quando seu input está com foco. */
 .opcao:focus-within {
-  outline: 3px solid var(--foco);
-  outline-offset: 3px;
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
 }
 
 .opcao input:focus-visible {
-  outline: none;
+    outline: none;
 }
 
 .opcao-tamanho > span {
-  justify-content: space-between;
+    justify-content: space-between;
 }
 
 .opcao-tamanho strong {
-  font-size: var(--texto-secao);
+    font-size: var(--texto-secao);
 }
 
 .adicionais {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--espaco-2);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-2);
 }
 
 .adicionais .opcao > span {
-  justify-content: space-between;
+    justify-content: space-between;
 }
 
+/* A última opção ocupa as duas colunas para acomodar o nome mais extenso. */
 .adicionais .opcao:last-child {
-  grid-column: 1 / -1;
+    grid-column: 1 / -1;
 }
 
 .modalidades {
-  display: flex;
-  gap: var(--espaco-2);
+    display: flex;
+    gap: var(--espaco-2);
 }
 
 .modalidades .opcao {
-  flex: 1;
+    flex: 1;
 }
 
 /* componentes/comandas.css */
+/* Grid organiza a sequência de comandas com espaçamento uniforme. */
 .lista-pedidos {
-  display: grid;
-  gap: var(--espaco-6);
+    display: grid;
+    gap: var(--espaco-6);
 }
 
 .card-pedido {
-  position: relative;
-  border: var(--borda-fina) solid var(--borda);
-  border-top: 4px solid var(--carvao);
-  padding: var(--espaco-6) var(--espaco-6) var(--espaco-3);
-  background: var(--papel);
-  box-shadow: var(--sombra-papel);
-  overflow-wrap: anywhere;
+    position: relative;
+    border: var(--borda-fina) solid var(--borda);
+    border-top: 4px solid var(--carvao);
+    padding: var(--espaco-6) var(--espaco-6) var(--espaco-3);
+    background: var(--papel);
+    box-shadow: var(--sombra-papel);
+    overflow-wrap: anywhere;
 }
 
+/* O pseudo-elemento desenha o picote do papel sem acrescentar conteúdo ao DOM. */
 .card-pedido::after {
-  content: '';
-  position: absolute;
-  height: 6px;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  background: linear-gradient(135deg, var(--papel) 3px, transparent 0) 0 0 / 8px 6px repeat-x;
+    content: '';
+    position: absolute;
+    height: 6px;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    background: linear-gradient(135deg, var(--papel) 3px, transparent 0) 0 0 / 8px 6px repeat-x;
 }
 
 .card-pedido h3 {
-  font-size: var(--texto-secao);
-  line-height: 1.35;
-  margin-bottom: var(--espaco-3);
-  letter-spacing: -.025em;
+    font-size: var(--texto-secao);
+    line-height: 1.35;
+    margin-bottom: var(--espaco-3);
+    letter-spacing: -.025em;
 }
 
 .card-pedido > p:not(.subtotal) {
-  font-size: var(--texto-rotulo);
-  line-height: 1.6;
-  color: var(--secundario);
-  margin-top: var(--espaco-1);
-  white-space: pre-wrap;
+    font-size: var(--texto-rotulo);
+    line-height: 1.6;
+    color: var(--secundario);
+    margin-top: var(--espaco-1);
+    white-space: pre-wrap;
 }
 
 .card-pedido ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espaco-1) var(--espaco-6);
-  padding-left: var(--espaco-4);
-  margin: var(--espaco-3) 0;
-  font-size: var(--texto-rotulo);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1) var(--espaco-6);
+    padding-left: var(--espaco-4);
+    margin: var(--espaco-3) 0;
+    font-size: var(--texto-rotulo);
 }
 
 .card-pedido li::marker {
-  color: var(--ketchup);
+    color: var(--ketchup);
 }
 
 .card-pedido .subtotal {
-  border-top: var(--borda-fina) dashed var(--borda);
-  margin-top: var(--espaco-4);
-  padding-top: var(--espaco-4);
-  font-size: var(--texto-secao);
-  font-weight: var(--peso-forte);
-  font-variant-numeric: tabular-nums;
+    border-top: var(--borda-fina) dashed var(--borda);
+    margin-top: var(--espaco-4);
+    padding-top: var(--espaco-4);
+    font-size: var(--texto-secao);
+    font-weight: var(--peso-forte);
+    font-variant-numeric: tabular-nums;
 }
 
 .contador {
-  color: var(--secundario);
-  font-size: var(--texto-rotulo);
-  border-bottom: var(--borda-fina) solid var(--borda);
-  padding-bottom: var(--espaco-4);
-  margin-bottom: var(--espaco-6);
+    color: var(--secundario);
+    font-size: var(--texto-rotulo);
+    border-bottom: var(--borda-fina) solid var(--borda);
+    padding-bottom: var(--espaco-4);
+    margin-bottom: var(--espaco-6);
 }
 
 .icone-comandas {
-  width: 30px;
-  height: 38px;
-  color: var(--ketchup);
+    width: 30px;
+    height: 38px;
+    color: var(--ketchup);
 }
 
 .estado-vazio {
-  text-align: center;
-  padding: var(--espaco-8) var(--espaco-4) var(--espaco-12);
+    text-align: center;
+    padding: var(--espaco-8) var(--espaco-4) var(--espaco-12);
 }
 
 .ilustracao-vazio {
-  width: 140px;
-  height: 130px;
-  margin: 0 auto var(--espaco-4);
-  color: var(--secundario);
+    width: 140px;
+    height: 130px;
+    margin: 0 auto var(--espaco-4);
+    color: var(--secundario);
 }
 
 .estado-vazio h3 {
-  font-size: 1.375rem;
-  line-height: 1.3;
-  letter-spacing: -.035em;
-  margin-bottom: var(--espaco-3);
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -.035em;
+    margin-bottom: var(--espaco-3);
 }
 
 .estado-vazio p {
-  color: var(--secundario);
-  font-size: var(--texto-rotulo);
+    color: var(--secundario);
+    font-size: var(--texto-rotulo);
 }
 
 /* componentes/mensagens.css */
 .mensagens {
-  padding: var(--espaco-4);
-  margin-bottom: var(--espaco-4);
-  background: var(--fundo-erro);
-  border: var(--borda-forte) solid var(--erro);
-  border-radius: var(--raio-pequeno);
-  color: var(--erro);
-  font-size: var(--texto-rotulo);
+    padding: var(--espaco-4);
+    margin-bottom: var(--espaco-4);
+    background: var(--fundo-erro);
+    border: var(--borda-forte) solid var(--erro);
+    border-radius: var(--raio-pequeno);
+    color: var(--erro);
+    font-size: var(--texto-rotulo);
 }
 
+/* O seletor de irmãos adiciona espaço somente entre mensagens consecutivas. */
 .mensagens p + p {
-  margin-top: var(--espaco-1);
+    margin-top: var(--espaco-1);
 }
 
+/* A classe erro é adicionada e removida pelo JavaScript durante a validação. */
 .campo .erro, .grupo-opcoes .erro {
-  border-color: var(--erro) !important;
-  box-shadow: 0 0 0 1px var(--erro);
+    border-color: var(--erro) !important;
+    box-shadow: 0 0 0 1px var(--erro);
 }
 
 .grupo-opcoes input.erro {
-  outline: 2px solid var(--erro);
-  outline-offset: 2px;
+    outline: 2px solid var(--erro);
+    outline-offset: 2px;
 }
 
 .grupo-opcoes:has(input.erro) .opcao {
-  border-color: var(--erro);
+    border-color: var(--erro);
 }
 
 /* componentes/resumo.css */
 .resumo-montagem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espaco-4);
-  border-top: var(--borda-fina) dashed var(--borda);
-  border-bottom: var(--borda-fina) dashed var(--borda);
-  padding: var(--espaco-4);
-  background: var(--creme);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espaco-4);
+    border-top: var(--borda-fina) dashed var(--borda);
+    border-bottom: var(--borda-fina) dashed var(--borda);
+    padding: var(--espaco-4);
+    background: var(--creme);
 }
 
 .resumo-montagem .sobretitulo {
-  font-size: var(--texto-pequeno);
-  color: var(--secundario);
+    font-size: var(--texto-pequeno);
+    color: var(--secundario);
 }
 
 .resumo-montagem p {
-  font-size: var(--texto-rotulo);
-  font-weight: var(--peso-forte);
+    font-size: var(--texto-rotulo);
+    font-weight: var(--peso-forte);
 }
 
 .resumo-montagem output {
-  font-size: var(--texto-preco);
-  line-height: var(--linha-titulo);
-  font-weight: var(--peso-forte);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  letter-spacing: -.04em;
+    font-size: var(--texto-preco);
+    line-height: var(--linha-titulo);
+    font-weight: var(--peso-forte);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    letter-spacing: -.04em;
 }
 
 .acoes-formulario {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--espaco-3);
-  margin-top: var(--espaco-4);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-4);
 }
 
 .resumo-geral {
-  margin-top: var(--espaco-8);
-  background: var(--carvao);
-  color: var(--creme);
-  padding: var(--espaco-6);
-  border-bottom: 4px solid var(--ketchup);
+    margin-top: var(--espaco-8);
+    background: var(--carvao);
+    color: var(--creme);
+    padding: var(--espaco-6);
+    border-bottom: 4px solid var(--ketchup);
 }
 
 .resumo-geral-rotulo {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espaco-3);
-  padding-bottom: var(--espaco-3);
-  border-bottom: 1px dashed var(--borda);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    padding-bottom: var(--espaco-3);
+    border-bottom: 1px dashed var(--borda);
 }
 
 .resumo-geral-rotulo > span:last-child {
-  font-family: var(--fonte-tecnica);
-  color: var(--mostarda);
+    font-family: var(--fonte-tecnica);
+    color: var(--mostarda);
 }
 
 #total-geral {
-  margin-top: var(--espaco-4);
-  font-size: var(--texto-preco);
-  font-weight: var(--peso-forte);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.04em;
-  overflow-wrap: anywhere;
+    margin-top: var(--espaco-4);
+    font-size: var(--texto-preco);
+    font-weight: var(--peso-forte);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
 }
 
 .resumo-geral-nota {
-  margin-top: var(--espaco-2);
-  font-size: var(--texto-pequeno);
+    margin-top: var(--espaco-2);
+    font-size: var(--texto-pequeno);
 }
 
 /* layout/cabecalho.css */
 .cabecalho {
-  background: var(--ketchup);
-  color: var(--creme);
-  border-bottom: 5px solid var(--carvao);
+    background: var(--ketchup);
+    color: var(--creme);
+    border-bottom: 5px solid var(--carvao);
 }
 
+/* Flexbox alinha marca, título e assinatura dentro da largura da página. */
 .cabecalho-conteudo {
-  max-width: var(--largura-maxima);
-  margin: auto;
-  min-height: 112px;
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-8);
-  padding: var(--espaco-4) var(--espaco-8);
+    max-width: var(--largura-maxima);
+    margin: auto;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-8);
+    padding: var(--espaco-4) var(--espaco-8);
 }
 
 .cabecalho-titulo {
-  border-left: 1px solid currentColor;
-  padding-left: var(--espaco-8);
-  flex: 1;
+    border-left: 1px solid currentColor;
+    padding-left: var(--espaco-8);
+    flex: 1;
 }
 
 .cabecalho-titulo h1 {
-  font-size: var(--texto-secao);
-  font-weight: var(--peso-forte);
-  margin-top: var(--espaco-1);
+    font-size: var(--texto-secao);
+    font-weight: var(--peso-forte);
+    margin-top: var(--espaco-1);
 }
 
 .cabecalho-titulo .sobretitulo {
-  color: var(--creme);
+    color: var(--creme);
 }
 
 /* layout/principal.css */
+/* Grid reserva mais largura ao formulário e mantém as comandas ao lado. */
 .principal {
-  display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-  max-width: var(--largura-maxima);
-  margin: 0 auto;
-  border-left: var(--borda-fina) solid var(--borda);
-  border-right: var(--borda-fina) solid var(--borda);
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    border-left: var(--borda-fina) solid var(--borda);
+    border-right: var(--borda-fina) solid var(--borda);
 }
 
 .montagem {
-  padding: var(--espaco-8);
-  background: var(--papel);
-  border-right: var(--borda-fina) solid var(--borda);
+    padding: var(--espaco-8);
+    background: var(--papel);
+    border-right: var(--borda-fina) solid var(--borda);
 }
 
 .pedidos {
-  padding: var(--espaco-8);
-  min-width: 0;
+    padding: var(--espaco-8);
+    min-width: 0;
 }
 
 .titulo-area {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espaco-3);
-  margin-bottom: var(--espaco-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-6);
 }
 
 .titulo-area .sobretitulo {
-  color: var(--secundario);
-  margin-bottom: var(--espaco-2);
+    color: var(--secundario);
+    margin-bottom: var(--espaco-2);
 }
 
 .aviso-obrigatorios {
-  color: var(--secundario);
-  font-size: var(--texto-pequeno);
-  text-align: right;
-  max-width: 100px;
+    color: var(--secundario);
+    font-size: var(--texto-pequeno);
+    text-align: right;
+    max-width: 100px;
 }
 
 .secao-formulario {
-  border-top: var(--borda-fina) solid var(--borda);
-  padding: var(--espaco-3) 0 var(--espaco-4);
+    border-top: var(--borda-fina) solid var(--borda);
+    padding: var(--espaco-3) 0 var(--espaco-4);
 }
 
 .secao-formulario > legend {
-  padding-right: var(--espaco-3);
-  font-weight: var(--peso-forte);
-  font-size: var(--texto-secao);
-  letter-spacing: -.025em;
+    padding-right: var(--espaco-3);
+    font-weight: var(--peso-forte);
+    font-size: var(--texto-secao);
+    letter-spacing: -.025em;
 }
 
 .numero-secao {
-  display: inline-block;
-  background: var(--mostarda);
-  color: var(--carvao);
-  font-family: var(--fonte-tecnica);
-  font-size: var(--texto-pequeno);
-  line-height: 26px;
-  min-width: 30px;
-  text-align: center;
-  margin-right: var(--espaco-2);
+    display: inline-block;
+    background: var(--mostarda);
+    color: var(--carvao);
+    font-family: var(--fonte-tecnica);
+    font-size: var(--texto-pequeno);
+    line-height: 26px;
+    min-width: 30px;
+    text-align: center;
+    margin-right: var(--espaco-2);
 }
 
+/* Campos relacionados compartilham uma linha quando há espaço disponível. */
 .campos-duplos {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: var(--espaco-4);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--espaco-4);
 }
 
 .linha-lanche {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
-  gap: var(--espaco-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: var(--espaco-4);
 }
 
 .linha-entrega {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
-  gap: var(--espaco-4);
-  margin-bottom: var(--espaco-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: var(--espaco-4);
+    margin-bottom: var(--espaco-4);
 }
 
 .linha-entrega .grupo-opcoes {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .rodape {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--espaco-3) var(--espaco-6);
-  max-width: var(--largura-maxima);
-  margin: auto;
-  padding: var(--espaco-6) var(--espaco-8);
-  border-top: var(--borda-forte) solid var(--carvao);
-  color: var(--secundario);
-  font-size: var(--texto-pequeno);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espaco-3) var(--espaco-6);
+    max-width: var(--largura-maxima);
+    margin: auto;
+    padding: var(--espaco-6) var(--espaco-8);
+    border-top: var(--borda-forte) solid var(--carvao);
+    color: var(--secundario);
+    font-size: var(--texto-pequeno);
 }
 
 .rodape > span:first-child {
-  font-family: var(--fonte-tecnica);
-  font-weight: var(--peso-forte);
-  color: var(--carvao);
+    font-family: var(--fonte-tecnica);
+    font-weight: var(--peso-forte);
+    color: var(--carvao);
 }
 
 .rodape > span:first-child > span {
-  color: var(--ketchup);
+    color: var(--ketchup);
 }
 
 /* layout/responsividade.css */
+/* Notebook: reduz o espaço externo e reorganiza os campos de entrega. */
 @media (max-width: 1100px) {
-  .montagem, .pedidos {
-    padding: var(--espaco-6);
-  }
+    .montagem, .pedidos {
+        padding: var(--espaco-6);
+    }
 
-  .linha-entrega {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .linha-entrega {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-  .linha-entrega > .campo {
-    max-width: 180px;
-  }
-
+    .linha-entrega > .campo {
+        max-width: 180px;
+    }
 }
+
+/* Tablet: formulário e comandas passam a ocupar linhas separadas. */
 @media (max-width: 900px) {
-  .principal {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 720px;
-  }
+    .principal {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 720px;
+    }
 
-  .montagem {
-    border-right: 0;
-    border-bottom: var(--borda-forte) solid var(--carvao);
-  }
+    .montagem {
+        border-right: 0;
+        border-bottom: var(--borda-forte) solid var(--carvao);
+    }
 
-  .cabecalho-selo {
-    display: none;
-  }
+    .cabecalho-selo {
+        display: none;
+    }
 
-  .cabecalho-conteudo {
-    max-width: 720px;
-  }
+    .cabecalho-conteudo {
+        max-width: 720px;
+    }
 
-  .linha-entrega {
-    grid-template-columns: minmax(0, 1fr) 140px;
-  }
+    .linha-entrega {
+        grid-template-columns: minmax(0, 1fr) 140px;
+    }
 
-  .rodape {
-    max-width: 720px;
-  }
+    .rodape {
+        max-width: 720px;
+    }
 
-  .estado-vazio {
-    padding-block: var(--espaco-6);
-  }
-
+    .estado-vazio {
+        padding-block: var(--espaco-6);
+    }
 }
+
+/* Celular: pares de campos empilham e os preços dos tamanhos ganham uma linha. */
 @media (max-width: 540px) {
-  .cabecalho-conteudo {
-    padding: var(--espaco-4);
-    gap: var(--espaco-4);
-    min-height: 96px;
-  }
+    .cabecalho-conteudo {
+        padding: var(--espaco-4);
+        gap: var(--espaco-4);
+        min-height: 96px;
+    }
 
-  .marca {
-    gap: var(--espaco-2);
-  }
+    .marca {
+        gap: var(--espaco-2);
+    }
 
-  .marca-simbolo {
-    width: 48px;
-    height: 48px;
-  }
+    .marca-simbolo {
+        width: 48px;
+        height: 48px;
+    }
 
-  .marca-nome {
-    font-size: 1.25rem;
-  }
+    .marca-nome {
+        font-size: 1.25rem;
+    }
 
-  .cabecalho-titulo {
-    padding-left: var(--espaco-4);
-  }
+    .cabecalho-titulo {
+        padding-left: var(--espaco-4);
+    }
 
-  .cabecalho-titulo h1 {
-    font-size: var(--texto-rotulo);
-  }
+    .cabecalho-titulo h1 {
+        font-size: var(--texto-rotulo);
+    }
 
-  .cabecalho-titulo .sobretitulo {
-    font-size: .75rem;
-    letter-spacing: .03em;
-  }
+    .cabecalho-titulo .sobretitulo {
+        font-size: .75rem;
+        letter-spacing: .03em;
+    }
 
-  .montagem, .pedidos {
-    padding: var(--espaco-6) var(--espaco-4);
-  }
+    .montagem, .pedidos {
+        padding: var(--espaco-6) var(--espaco-4);
+    }
 
-  .campos-duplos, .linha-entrega {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .campos-duplos, .linha-entrega {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-  .linha-lanche {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--espaco-3);
-  }
+    .linha-lanche {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--espaco-3);
+    }
 
-  .linha-lanche .campo:last-child {
-    max-width: 140px;
-  }
+    .linha-lanche .campo:last-child {
+        max-width: 140px;
+    }
 
-  .montagem > .titulo-area {
-    display: block;
-  }
+    .montagem > .titulo-area {
+        display: block;
+    }
 
-  .aviso-obrigatorios {
-    max-width: none;
-    text-align: left;
-    margin-top: var(--espaco-2);
-  }
+    .aviso-obrigatorios {
+        max-width: none;
+        text-align: left;
+        margin-top: var(--espaco-2);
+    }
 
-  .adicionais {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .adicionais {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-  .tamanhos {
-    gap: var(--espaco-2);
-  }
+    .opcao-tamanho {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: var(--espaco-1) var(--espaco-2);
+        padding: var(--espaco-2);
+    }
 
-  .opcao-tamanho {
-    display: grid;
-    grid-template-columns: 16px 1fr;
-    gap: var(--espaco-1) var(--espaco-2);
-    padding: var(--espaco-2);
-  }
+    .opcao-tamanho > span {
+        display: contents;
+    }
 
-  .opcao-tamanho > span {
-    display: contents;
-  }
+    .opcao-tamanho small {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: .75rem;
+    }
 
-  .opcao-tamanho small {
-    grid-column: 1 / -1;
-    text-align: center;
-    font-size: .75rem;
-  }
+    .modalidades {
+        flex-wrap: wrap;
+    }
 
-  .modalidades {
-    flex-wrap: wrap;
-  }
+    .modalidades .opcao {
+        flex: 1 1 140px;
+    }
 
-  .modalidades .opcao {
-    flex: 1 1 140px;
-  }
+    .resumo-montagem {
+        padding-inline: var(--espaco-3);
+    }
 
-  .resumo-montagem {
-    padding-inline: var(--espaco-3);
-  }
+    .resumo-montagem .sobretitulo {
+        letter-spacing: .02em;
+        font-size: .75rem;
+    }
 
-  .resumo-montagem .sobretitulo {
-    letter-spacing: .02em;
-    font-size: .75rem;
-  }
+    .botao {
+        padding-inline: var(--espaco-4);
+    }
 
-  .botao {
-    padding-inline: var(--espaco-4);
-  }
-
-  .rodape {
-    padding: var(--espaco-6) var(--espaco-4);
-  }
-
+    .rodape {
+        padding: var(--espaco-6) var(--espaco-4);
+    }
 }
+
+/* Telas menores: simplifica o cabeçalho e empilha as ações principais. */
 @media (max-width: 340px) {
-  .cabecalho-titulo {
-    border: 0;
-    padding-left: 0;
-  }
+    .cabecalho-titulo {
+        border: 0;
+        padding-left: 0;
+    }
 
-  .marca-simbolo {
-    display: none;
-  }
+    .marca-simbolo {
+        display: none;
+    }
 
-  .linha-lanche {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .acoes-formulario {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-  .acoes-formulario {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .resumo-montagem {
-    flex-wrap: wrap;
-  }
-
+    .resumo-montagem {
+        flex-wrap: wrap;
+    }
 }

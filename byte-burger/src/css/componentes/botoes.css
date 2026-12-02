@@ -1,69 +1,70 @@
 .botao {
-  min-height: 48px;
-  border: var(--borda-forte) solid var(--carvao);
-  border-radius: var(--raio-pequeno);
-  padding: var(--espaco-3) var(--espaco-6);
-  font-weight: var(--peso-forte);
-  transition: background var(--transicao), transform var(--transicao);
+    min-height: 48px;
+    border: var(--borda-forte) solid var(--carvao);
+    border-radius: var(--raio-pequeno);
+    padding: var(--espaco-3) var(--espaco-6);
+    font-weight: var(--peso-forte);
+    transition: background var(--transicao), transform var(--transicao);
 }
 
 .botao-primario {
-  background: var(--ketchup);
-  color: var(--papel);
-  border-color: var(--ketchup);
+    background: var(--ketchup);
+    color: var(--papel);
+    border-color: var(--ketchup);
 }
 
 .botao-primario:hover {
-  background: var(--ketchup-escuro);
-  border-color: var(--ketchup-escuro);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+    background: var(--ketchup-escuro);
+    border-color: var(--ketchup-escuro);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .botao-secundario {
-  color: var(--carvao);
-  background: transparent;
+    color: var(--carvao);
+    background: transparent;
 }
 
 .botao-secundario:hover {
-  background: var(--creme);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+    background: var(--creme);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
+/* :active dá retorno ao pressionar sem depender apenas da mudança de cor. */
 .botao:active, .btn-remover:active {
-  transform: translateY(1px);
+    transform: translateY(1px);
 }
 
 .btn-remover {
-  color: var(--ketchup-escuro);
-  background: transparent;
-  border: 0;
-  min-height: var(--altura-controle);
-  padding: var(--espaco-2) 0;
-  font-size: var(--texto-rotulo);
-  font-weight: var(--peso-forte);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  justify-self: start;
+    color: var(--ketchup-escuro);
+    background: transparent;
+    border: 0;
+    min-height: var(--altura-controle);
+    padding: var(--espaco-2) 0;
+    font-size: var(--texto-rotulo);
+    font-weight: var(--peso-forte);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .btn-remover:hover {
-  color: var(--erro);
-  text-decoration-thickness: 2px;
+    color: var(--erro);
+    text-decoration-thickness: 2px;
 }
 
+/* O link de salto aparece ao receber foco, antes dos campos do formulário. */
 .pular-conteudo {
-  position: absolute;
-  top: var(--espaco-2);
-  left: var(--espaco-2);
-  z-index: 2;
-  padding: var(--espaco-3);
-  background: var(--papel);
-  color: var(--carvao);
-  transform: translateY(-180%);
+    position: absolute;
+    top: var(--espaco-2);
+    left: var(--espaco-2);
+    z-index: 2;
+    padding: var(--espaco-3);
+    background: var(--papel);
+    color: var(--carvao);
+    transform: translateY(-180%);
 }
 
 .pular-conteudo:focus {
-  transform: translateY(0);
+    transform: translateY(0);
 }

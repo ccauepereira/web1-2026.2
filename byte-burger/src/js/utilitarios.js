@@ -1,10 +1,22 @@
 function formatarMoeda(valor) {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+    const formatador = new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    return formatador.format(valor);
 }
 
-function criarElemento(tag, texto, classe = '') {
-  const elemento = document.createElement(tag);
-  elemento.textContent = texto;
-  if (classe) elemento.classList.add(classe);
-  return elemento;
+// Cria um elemento textual reutilizado nas mensagens e nos cartões.
+function criarElemento(tipoElemento, texto, classe = '') {
+    const elemento = document.createElement(tipoElemento);
+
+    // textContent exibe o texto literalmente, sem interpretar nomes ou observações como HTML.
+    elemento.textContent = texto;
+
+    if (classe) {
+        elemento.classList.add(classe);
+    }
+
+    return elemento;
 }

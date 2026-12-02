@@ -1,11 +1,30 @@
-// Os preços chegam do HTML. Não há tabela de cardápio no JavaScript.
+// Calcula o pedido sem acessar o DOM nem alterar os valores recebidos.
 function calcularSubtotal(precoLanche, precoTamanho, somaAdicionais, quantidade) {
-  const valores = [precoLanche, precoTamanho, somaAdicionais, quantidade];
-  if (!valores.every(Number.isFinite)) return 0;
-  if (precoLanche <= 0 || precoTamanho < 0 || somaAdicionais < 0) return 0;
-  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 10) return 0;
+    const valores = [precoLanche, precoTamanho, somaAdicionais, quantidade];
 
-  const subtotal = (precoLanche + precoTamanho + somaAdicionais) * quantidade;
-  const subtotalArredondado = Math.round(subtotal * 100) / 100;
-  return Number.isFinite(subtotalArredondado) ? subtotalArredondado : 0;
+    // Campos incompletos não devem produzir NaN ou Infinity na interface.
+    for (const valor of valores) {
+        if (!Number.isFinite(valor)) {
+            return 0;
+        }
+    }
+
+    if (precoLanche <= 0 || precoTamanho < 0 || somaAdicionais < 0) {
+        return 0;
+    }
+
+    if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 10) {
+        return 0;
+    }
+
+    const precoUnitario = precoLanche + precoTamanho + somaAdicionais;
+    const subtotal = precoUnitario * quantidade;
+    const subtotalArredondado = Math.round(subtotal * 100) / 100;
+
+    // Mesmo números finitos podem ultrapassar o limite durante a multiplicação.
+    if (!Number.isFinite(subtotalArredondado)) {
+        return 0;
+    }
+
+    return subtotalArredondado;
 }

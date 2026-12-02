@@ -1,27 +1,29 @@
 .mensagens {
-  padding: var(--espaco-4);
-  margin-bottom: var(--espaco-4);
-  background: var(--fundo-erro);
-  border: var(--borda-forte) solid var(--erro);
-  border-radius: var(--raio-pequeno);
-  color: var(--erro);
-  font-size: var(--texto-rotulo);
+    padding: var(--espaco-4);
+    margin-bottom: var(--espaco-4);
+    background: var(--fundo-erro);
+    border: var(--borda-forte) solid var(--erro);
+    border-radius: var(--raio-pequeno);
+    color: var(--erro);
+    font-size: var(--texto-rotulo);
 }
 
+/* O seletor de irmãos adiciona espaço somente entre mensagens consecutivas. */
 .mensagens p + p {
-  margin-top: var(--espaco-1);
+    margin-top: var(--espaco-1);
 }
 
+/* A classe erro é adicionada e removida pelo JavaScript durante a validação. */
 .campo .erro, .grupo-opcoes .erro {
-  border-color: var(--erro) !important;
-  box-shadow: 0 0 0 1px var(--erro);
+    border-color: var(--erro) !important;
+    box-shadow: 0 0 0 1px var(--erro);
 }
 
 .grupo-opcoes input.erro {
-  outline: 2px solid var(--erro);
-  outline-offset: 2px;
+    outline: 2px solid var(--erro);
+    outline-offset: 2px;
 }
 
 .grupo-opcoes:has(input.erro) .opcao {
-  border-color: var(--erro);
+    border-color: var(--erro);
 }

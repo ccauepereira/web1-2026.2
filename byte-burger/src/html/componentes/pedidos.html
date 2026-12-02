@@ -1,11 +1,52 @@
+<!-- Lista de pedidos: contador e total são calculados a partir dos cartões no DOM. -->
 <section class="pedidos" aria-labelledby="titulo-pedidos">
-  <div class="titulo-area"><div><p class="sobretitulo">PEDIDOS REGISTRADOS</p><h2 id="titulo-pedidos">Comandas<span aria-hidden="true">.</span></h2></div><svg class="icone-comandas" viewBox="0 0 32 40" fill="none" aria-hidden="true" focusable="false"><path d="M5 2h22v35l-4-3-4 3-4-3-4 3-6-3V2Z" stroke="currentColor" stroke-width="2"/><path d="M10 11h12M10 17h12M10 23h8" stroke="currentColor" stroke-width="2"/></svg></div>
-  <p id="contador" class="contador" aria-live="polite" aria-atomic="true">Nenhum pedido registrado</p>
-  <div id="estado-vazio" class="estado-vazio">
-    <svg viewBox="0 0 140 130" class="ilustracao-vazio" fill="none" aria-hidden="true" focusable="false"><path d="m43 17 65 8-11 91-8-6-9 4-8-6-9 4-8-6-9 4-8-6Z" fill="#FFF4DF" stroke="currentColor" stroke-width="2"/><path d="M31 12h65v94l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-9 5V12Z" fill="#FFFCF7" stroke="currentColor" stroke-width="2"/><path d="M48 43c1-17 32-17 34 0H48ZM47 51h36M49 59h32M48 67h34c-2 10-32 10-34 0Z" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M46 86h35" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/><path d="m13 40 8 3m94 20 9-3m-16-45 5-7" stroke="#C52828" stroke-width="3" stroke-linecap="round"/></svg>
-    <h3>A primeira comanda<br>começa no formulário.</h3>
-    <p>Monte o pedido e clique em<br><strong>Adicionar pedido.</strong></p>
-  </div>
-  <div id="lista-pedidos" class="lista-pedidos"></div>
-  <div class="resumo-geral"><div class="resumo-geral-rotulo"><span class="sobretitulo">FECHAMENTO DA SESSÃO</span><span aria-hidden="true">R$</span></div><p id="total-geral" aria-live="polite" aria-atomic="true">Total geral: R$ 0,00</p><p class="resumo-geral-nota">Soma das comandas registradas</p></div>
+    <div class="titulo-area">
+        <div>
+            <p class="sobretitulo">PEDIDOS REGISTRADOS</p>
+            <h2 id="titulo-pedidos">Comandas<span aria-hidden="true">.</span></h2>
+        </div>
+        <svg
+            class="icone-comandas" viewBox="0 0 32 40" fill="none" aria-hidden="true" focusable="false"
+        >
+            <path d="M5 2h22v35l-4-3-4 3-4-3-4 3-6-3V2Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 11h12M10 17h12M10 23h8" stroke="currentColor" stroke-width="2"/>
+        </svg>
+    </div>
+    <p id="contador" class="contador" aria-live="polite" aria-atomic="true">Nenhum pedido registrado</p>
+    <div id="estado-vazio" class="estado-vazio">
+        <svg
+            viewBox="0 0 140 130" class="ilustracao-vazio" fill="none" aria-hidden="true"
+            focusable="false"
+        >
+            <path
+                d="m43 17 65 8-11 91-8-6-9 4-8-6-9 4-8-6-9 4-8-6Z" fill="#FFF4DF" stroke="currentColor"
+                stroke-width="2"
+            />
+            <path
+                d="M31 12h65v94l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-9 5V12Z" fill="#FFFCF7"
+                stroke="currentColor" stroke-width="2"
+            />
+            <path
+                d="M48 43c1-17 32-17 34 0H48ZM47 51h36M49 59h32M48 67h34c-2 10-32 10-34 0Z"
+                stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            />
+            <path d="M46 86h35" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>
+            <path
+                d="m13 40 8 3m94 20 9-3m-16-45 5-7" stroke="#C52828" stroke-width="3"
+                stroke-linecap="round"
+            />
+        </svg>
+        <h3>A primeira comanda<br>começa no formulário.</h3>
+        <p>Monte o pedido e clique em<br><strong>Adicionar pedido.</strong></p>
+    </div>
+
+    <!-- Os articles de cada pedido são inseridos aqui por appendChild. -->
+    <div id="lista-pedidos" class="lista-pedidos"></div>
+
+    <!-- Resumo financeiro dos pedidos registrados nesta sessão. -->
+    <div class="resumo-geral">
+        <div class="resumo-geral-rotulo"><span class="sobretitulo">FECHAMENTO DA SESSÃO</span><span aria-hidden="true">R$</span></div>
+        <p id="total-geral" aria-live="polite" aria-atomic="true">Total geral: R$ 0,00</p>
+        <p class="resumo-geral-nota">Soma das comandas registradas</p>
+    </div>
 </section>
