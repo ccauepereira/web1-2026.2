@@ -189,7 +189,21 @@ def executar():
             requisitar('POST', prefixo + '/actions', {'actions': [{'type': 'key', 'id': 'teclado', 'actions': [
                 {'type': 'keyDown', 'value': '\ue014'}, {'type': 'keyUp', 'value': '\ue014'}]}]})
             conferir('Teclado: seta atualiza range e indicador nativos', "document.querySelector('#pimenta').value==='1' && document.querySelector('#valor-pimenta').textContent==='1'")
+            preencher('#pimenta', '5')
+            conferir('Pimenta máxima: indicador 5 sem alterar o preço', "document.querySelector('#valor-pimenta').textContent==='5' && /0,00/.test(document.querySelector('#subtotal-tempo-real').textContent)")
             clicar('#btn-limpar')
+            js('document.querySelector("#nome").focus();')
+            focos = []
+            for _ in range(35):
+                requisitar('POST', prefixo + '/actions', {'actions': [{'type': 'key', 'id': 'teclado', 'actions': [
+                    {'type': 'keyDown', 'value': '\ue004'}, {'type': 'keyUp', 'value': '\ue004'}]}]})
+                ativo = js('return document.activeElement.id;')
+                focos.append(ativo)
+                if ativo == 'btn-limpar':
+                    break
+            esperados = ['telefone', 'lanche', 'quantidade', 'tamanho-p', 'adicional-bacon', 'adicional-queijo', 'adicional-ovo', 'adicional-cheddar', 'adicional-cebola', 'pimenta', 'entrega-retirada', 'horario', 'observacoes', 'btn-adicionar', 'btn-limpar']
+            assert all(campo in focos for campo in esperados), focos
+            resultados.append('Teclado: Tab percorre todos os campos e ações sem prender foco')
 
             clicar('#btn-adicionar')
             conferir('Formulário vazio: cinco mensagens e nenhum cartão', "document.querySelectorAll('#mensagens p').length===5 && document.querySelectorAll('.card-pedido').length===0 && document.activeElement.id==='nome'")
@@ -222,6 +236,9 @@ def executar():
             conferir('RF08: reset completo, foco, indicador, subtotal e remoção de erros', "document.activeElement.id==='nome' && document.querySelector('#nome').value==='' && document.querySelector('#telefone').value==='' && document.querySelector('#lanche').value==='' && !document.querySelector('input[name=tamanho]:checked') && !document.querySelector('input[name=entrega]:checked') && !document.querySelector('input[name=adicional]:checked') && document.querySelector('#quantidade').value==='1' && document.querySelector('#pimenta').value==='0' && document.querySelector('#valor-pimenta').textContent==='0' && document.querySelector('#horario').value==='' && document.querySelector('#observacoes').value==='' && !document.querySelector('.erro') && document.querySelector('#mensagens').hidden && /0,00/.test(document.querySelector('#subtotal-tempo-real').textContent)")
             conferir('Contador, total e ocultação do vazio após adicionar', "document.querySelector('#contador').textContent==='1 pedido registrado' && /72,00/.test(document.querySelector('#total-geral').textContent) && document.querySelector('#estado-vazio').hidden")
             captura('desktop-um-pedido.png')
+            dimensao(390,844)
+            captura('mobile-390.png')
+            dimensao(1440,1000)
 
             # Parcial e seleções nativas.
             preencher('#lanche', 'Byte Classic')
@@ -270,6 +287,16 @@ def executar():
             clicar('.card-pedido .btn-remover')
             clicar('.card-pedido .btn-remover')
             conferir('Última remoção restaura vazio, total zero e foco no nome', "document.querySelectorAll('.card-pedido').length===0 && !document.querySelector('#estado-vazio').hidden && document.querySelector('#contador').textContent==='Nenhum pedido registrado' && /0,00/.test(document.querySelector('#total-geral').textContent) && document.activeElement.id==='nome'")
+            # Preços modificados no HTML devem ser usados sem uma tabela paralela em JS.
+            montar(nome='Pedido por teclado', lanche='Byte Classic', tamanho='p', quantidade='1')
+            js("document.querySelector('#lanche option:checked').dataset.preco='20'; document.querySelector('#lanche').dispatchEvent(new Event('change',{bubbles:true}));")
+            conferir('Preços são lidos de dataset.preco para o subtotal', "/20,00/.test(document.querySelector('#subtotal-tempo-real').textContent)")
+            js('document.querySelector("#btn-adicionar").focus();')
+            requisitar('POST', prefixo + '/actions', {'actions': [{'type': 'key', 'id': 'teclado', 'actions': [
+                {'type': 'keyDown', 'value': '\ue007'}, {'type': 'keyUp', 'value': '\ue007'}]}]})
+            conferir('Teclado: Enter registra e reutiliza preço recebido do DOM', "document.querySelector('.card-pedido').dataset.subtotal==='20' && document.activeElement.id==='nome'")
+            requisitar('POST', prefixo + '/refresh', {})
+            conferir('Recarregar apaga pedidos sem persistência', "document.querySelectorAll('.card-pedido').length===0 && document.querySelector('#contador').textContent==='Nenhum pedido registrado'")
             conferir('Recursos são locais, sem HTTP ou HTTPS', "performance.getEntriesByType('resource').every(e=>!/^https?:/.test(e.name))")
             eventos = canal.coletar()
             erros = [e for e in eventos if e.get('method')=='log.entryAdded' and e['params'].get('level')=='error']
