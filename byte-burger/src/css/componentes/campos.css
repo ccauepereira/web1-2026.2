@@ -1,18 +1,117 @@
-.campo { display: flex; flex-direction: column; gap: var(--espaco-2); }
-.campo > label, .rotulo-pimenta > label, .grupo-opcoes > legend { font-size: var(--texto-rotulo); font-weight: var(--peso-forte); }
-.campo input:not([type="range"]), .campo select, .campo textarea { width: 100%; min-height: var(--altura-controle); padding: var(--espaco-2) var(--espaco-3); color: var(--carvao); background: var(--papel); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pequeno); transition: border-color var(--transicao); }
-.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--secundario); }
-.campo input::placeholder, .campo textarea::placeholder { color: var(--secundario); opacity: 1; font-size: var(--texto-rotulo); }
-.campo select { appearance: none; padding-right: var(--espaco-8); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23211A16' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; }
-.campo textarea { resize: vertical; min-height: 70px; }
-.rotulo-pimenta { display: flex; align-items: center; justify-content: space-between; }
-.intensidade { color: var(--ketchup-escuro); background: var(--creme); padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pequeno); font-family: var(--fonte-tecnica); font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; }
-.campo-pimenta { margin-top: var(--espaco-4); gap: var(--espaco-1); }
-.campo-pimenta input { width: 100%; min-height: var(--altura-controle); appearance: none; background: transparent; margin: 0; accent-color: var(--ketchup); cursor: pointer; }
-.extremos-pimenta { display: flex; justify-content: space-between; color: var(--secundario); font-size: var(--texto-pequeno); }
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.campo > label, .rotulo-pimenta > label, .grupo-opcoes > legend {
+  font-size: var(--texto-rotulo);
+  font-weight: var(--peso-forte);
+}
+
+.campo input:not([type="range"]), .campo select, .campo textarea {
+  width: 100%;
+  min-height: var(--altura-controle);
+  padding: var(--espaco-2) var(--espaco-3);
+  color: var(--carvao);
+  background: var(--papel);
+  border: var(--borda-fina) solid var(--borda-controle);
+  border-radius: var(--raio-pequeno);
+  transition: border-color var(--transicao);
+}
+
+.campo input:hover, .campo select:hover, .campo textarea:hover {
+  border-color: var(--secundario);
+}
+
+.campo input::placeholder, .campo textarea::placeholder {
+  color: var(--secundario);
+  opacity: 1;
+  font-size: var(--texto-rotulo);
+}
+
+.campo select {
+  appearance: none;
+  padding-right: var(--espaco-8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23211A16' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.rotulo-pimenta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.intensidade {
+  color: var(--ketchup-escuro);
+  background: var(--creme);
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pequeno);
+  font-family: var(--fonte-tecnica);
+  font-weight: var(--peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.campo-pimenta {
+  margin-top: var(--espaco-4);
+  gap: var(--espaco-1);
+}
+
+.campo-pimenta input {
+  width: 100%;
+  min-height: var(--altura-controle);
+  appearance: none;
+  background: transparent;
+  margin: 0;
+  accent-color: var(--ketchup);
+  cursor: pointer;
+}
+
+.extremos-pimenta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--secundario);
+  font-size: var(--texto-pequeno);
+}
+
 
 /* O controle continua sendo um range nativo, com trilho e pegador da marca. */
-.campo-pimenta input::-moz-range-track { height: 5px; background: var(--borda); border-radius: var(--raio-pequeno); }
-.campo-pimenta input::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid var(--papel); border-radius: 50%; background: var(--ketchup); box-shadow: 0 0 0 1px var(--ketchup); }
-.campo-pimenta input::-webkit-slider-runnable-track { height: 5px; background: var(--borda); border-radius: var(--raio-pequeno); }
-.campo-pimenta input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 2px solid var(--papel); border-radius: 50%; background: var(--ketchup); box-shadow: 0 0 0 1px var(--ketchup); }
+.campo-pimenta input::-moz-range-track {
+  height: 5px;
+  background: var(--borda-controle);
+  border-radius: var(--raio-pequeno);
+}
+
+.campo-pimenta input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--papel);
+  border-radius: 50%;
+  background: var(--ketchup);
+  box-shadow: 0 0 0 1px var(--ketchup);
+}
+
+.campo-pimenta input::-webkit-slider-runnable-track {
+  height: 5px;
+  background: var(--borda-controle);
+  border-radius: var(--raio-pequeno);
+}
+
+.campo-pimenta input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 2px solid var(--papel);
+  border-radius: 50%;
+  background: var(--ketchup);
+  box-shadow: 0 0 0 1px var(--ketchup);
+}

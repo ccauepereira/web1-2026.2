@@ -1,5 +1,27 @@
-.mensagens { padding: var(--espaco-4); margin-bottom: var(--espaco-4); background: var(--fundo-erro); border: var(--borda-forte) solid var(--erro); border-radius: var(--raio-pequeno); color: var(--erro); font-size: var(--texto-rotulo); }
-.mensagens p + p { margin-top: var(--espaco-1); }
-.campo .erro, .grupo-opcoes .erro { border-color: var(--erro) !important; box-shadow: 0 0 0 1px var(--erro); }
-.grupo-opcoes input.erro { outline: 2px solid var(--erro); outline-offset: 2px; }
-.grupo-opcoes:has(input.erro) .opcao { border-color: var(--erro); }
+.mensagens {
+  padding: var(--espaco-4);
+  margin-bottom: var(--espaco-4);
+  background: var(--fundo-erro);
+  border: var(--borda-forte) solid var(--erro);
+  border-radius: var(--raio-pequeno);
+  color: var(--erro);
+  font-size: var(--texto-rotulo);
+}
+
+.mensagens p + p {
+  margin-top: var(--espaco-1);
+}
+
+.campo .erro, .grupo-opcoes .erro {
+  border-color: var(--erro) !important;
+  box-shadow: 0 0 0 1px var(--erro);
+}
+
+.grupo-opcoes input.erro {
+  outline: 2px solid var(--erro);
+  outline-offset: 2px;
+}
+
+.grupo-opcoes:has(input.erro) .opcao {
+  border-color: var(--erro);
+}

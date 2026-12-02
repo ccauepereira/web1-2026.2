@@ -1,6 +1,38 @@
-body { color: var(--carvao); background: var(--creme); font-family: var(--fonte-corpo); font-size: var(--texto-corpo); line-height: var(--linha-corpo); }
-h1, h2, h3 { line-height: var(--linha-titulo); overflow-wrap: anywhere; }
-h2 { font-family: var(--fonte-titulo); font-size: var(--texto-titulo); letter-spacing: -.055em; font-weight: 900; }
-h2 > span { color: var(--ketchup); }
-.sobretitulo { font-family: var(--fonte-tecnica); font-size: var(--texto-pequeno); font-weight: var(--peso-forte); letter-spacing: .08em; line-height: 1.4; }
-.opcional { color: var(--secundario); font-size: var(--texto-pequeno); font-weight: var(--peso-normal); margin-left: var(--espaco-1); }
+body {
+  color: var(--carvao);
+  background: var(--creme);
+  font-family: var(--fonte-corpo);
+  font-size: var(--texto-corpo);
+  line-height: var(--linha-corpo);
+}
+
+h1, h2, h3 {
+  line-height: var(--linha-titulo);
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-titulo);
+  letter-spacing: -.055em;
+  font-weight: 900;
+}
+
+h2 > span {
+  color: var(--ketchup);
+}
+
+.sobretitulo {
+  font-family: var(--fonte-tecnica);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-forte);
+  letter-spacing: .08em;
+  line-height: 1.4;
+}
+
+.opcional {
+  color: var(--secundario);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-normal);
+  margin-left: var(--espaco-1);
+}
